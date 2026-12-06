@@ -203,6 +203,29 @@
           <h2 id="approach-h">Accessibility belongs in every stage</h2>
         </div>
         <blockquote class="statement"><p>Accessibility should not be treated as a final testing activity. It should be considered throughout the product lifecycle, from design and development to testing, remediation and release.</p></blockquote>
+        <div class="doodle" data-doodle>
+          <h3 id="doodle-h">The journey, with accessibility at every stop</h3>
+          <p class="doodle-intro">A short animation of one product moving from design to compliance. Use the buttons to play, pause or stop it. It does not repeat.</p>
+          <svg class="doodle-svg" viewBox="0 0 900 240" aria-hidden="true" focusable="false">
+            <path class="doodle-road" d="M40,170 C120,110 170,230 260,165 S410,105 470,165 S620,230 690,155 S810,110 860,165"/>
+            <path class="doodle-trail" d="M40,170 C120,110 170,230 260,165 S410,105 470,165 S620,230 690,155 S810,110 860,165"/>
+            <g class="doodle-stations"></g>
+            <g class="doodle-hero"><circle r="17" class="hero-body"/><circle cx="-6" cy="-3" r="2.6" class="hero-eye"/><circle cx="6" cy="-3" r="2.6" class="hero-eye"/><path d="M-7,5 Q0,12 7,5" class="hero-mouth"/></g>
+          </svg>
+          <ol class="doodle-list">
+            <li data-stage="design"><strong>Design</strong><span>Review contrast, focus order and target size before code exists.</span></li>
+            <li data-stage="develop"><strong>Develop</strong><span>Semantic HTML, ARIA only where needed, keyboard operable components.</span></li>
+            <li data-stage="test"><strong>Test</strong><span>Automated checks plus manual evaluation with assistive technology.</span></li>
+            <li data-stage="deploy"><strong>Deploy</strong><span>Re-validate before release and keep checks running afterwards.</span></li>
+            <li data-stage="comply"><strong>Compliance</strong><span>Document findings honestly, for example in a VPAT, and fix what remains.</span></li>
+          </ol>
+          <div class="doodle-controls" role="group" aria-label="Animation controls">
+            <button type="button" class="btn" data-doodle-play>Play</button>
+            <button type="button" class="btn" data-doodle-pause>Pause</button>
+            <button type="button" class="btn" data-doodle-stop>Stop</button>
+            <span class="doodle-status" role="status" aria-live="polite" data-doodle-status>Stopped</span>
+          </div>
+        </div>
         <div class="grid grid--3"><div class="card reveal"><h3>Shift-left accessibility</h3><p>Raise accessibility at the earliest point, when changing a design is far cheaper than changing shipped code.</p></div><div class="card reveal"><h3>Inclusive design</h3><p>Design for the range of people who will use a product, not one assumed user.</p></div><div class="card reveal"><h3>Accessible development practices</h3><p>Semantic HTML first, ARIA only where it is needed, and components that work by keyboard and with assistive technology.</p></div><div class="card reveal"><h3>Continuous accessibility validation</h3><p>Checks that run repeatedly through the lifecycle, not once before release.</p></div><div class="card reveal"><h3>Automation combined with human evaluation</h3><p>Tools such as axe-core find many issues quickly and consistently. People using assistive technology judge what tools cannot.</p></div>
         </div>
         <div class="tabs" data-tabs data-tabs-label="Accessibility across the product lifecycle">
