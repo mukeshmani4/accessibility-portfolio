@@ -138,9 +138,7 @@
   var hero = box.querySelector(".doodle-hero");
   var stationsG = box.querySelector(".doodle-stations");
   var items = [].slice.call(box.querySelectorAll(".doodle-list li"));
-  var btnPlay = box.querySelector("[data-doodle-play]");
-  var btnPause = box.querySelector("[data-doodle-pause]");
-  var btnStop = box.querySelector("[data-doodle-stop]");
+  var btn = box.querySelector("[data-doodle-toggle]");
   var status = box.querySelector("[data-doodle-status]");
   var total = road.getTotalLength();
   var DURATION = 15000;
@@ -170,7 +168,6 @@
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function say(t) { status.textContent = t; }
-  function setDisabled(btn, d) { btn.setAttribute("aria-disabled", d ? "true" : "false"); }
 
   function draw() {
     var p = road.getPointAtLength(total * progress);
@@ -188,9 +185,7 @@
       if (i === active && progress > 0) li.setAttribute("aria-current", "step"); else li.removeAttribute("aria-current");
       li.classList.toggle("is-done", i < active);
     });
-    setDisabled(btnPlay, playing);
-    setDisabled(btnPause, !playing);
-    setDisabled(btnStop, !playing && progress === 0);
+    btn.textContent = playing ? "Pause" : (progress >= 1 ? "Play again" : "Play");
   }
 
   function frame(t) {
@@ -213,18 +208,12 @@
     if (!playing) return;
     playing = false; cancelAnimationFrame(raf); draw(); say("Paused");
   }
-  function stop() {
-    if (!playing && progress === 0) return;
-    playing = false; cancelAnimationFrame(raf); progress = 0; draw(); say("Stopped");
-  }
-  btnPlay.addEventListener("click", play);
-  btnPause.addEventListener("click", pause);
-  btnStop.addEventListener("click", stop);
+  btn.addEventListener("click", function () { if (playing) pause(); else play(); });
 
   box.classList.add("is-ready");
   progress = reduce ? 1 : 0;      // reduced motion: show the finished journey, no movement unless asked
   draw();
-  say(reduce ? "Finished journey shown. Press Play to watch it." : "Stopped");
+  say(reduce ? "Finished journey shown. Press Play to watch it." : "Ready");
   if (!reduce && "IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (es) {
       es.forEach(function (e) {
