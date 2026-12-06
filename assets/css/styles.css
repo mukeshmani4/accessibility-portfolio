@@ -613,8 +613,8 @@ blockquote.statement { border-left: 8px solid #ffe45c; font-weight: 700; }
 .hero-mouth { fill: none; stroke: #fff; stroke-width: 2.5; stroke-linecap: round; }
 .doodle-list { list-style: none; margin: 1rem 0 0; padding: 0; display: grid; gap: .75rem; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); counter-reset: dstep; }
 .doodle-list li { border: 2px solid #0b1220; background: #fff; padding: .6rem .75rem; counter-increment: dstep; }
-.doodle-list li strong { display: block; }
-.doodle-list li strong::before { content: counter(dstep) ". "; }
+.doodle-list li > strong { display: block; }
+.doodle-list li > strong::before { content: counter(dstep) ". "; }
 .doodle-list li span { display: block; font-size: .95rem; color: #374151; }
 .doodle.is-ready .doodle-list li[aria-current="step"] { background: #ffe45c; border-width: 4px; }
 .doodle.is-ready .doodle-list li.is-done { border-style: dashed; }
@@ -623,3 +623,18 @@ blockquote.statement { border-left: 8px solid #ffe45c; font-weight: 700; }
 .doodle-status { font-weight: 600; color: #0b1220; }
 @media (forced-colors: active) { .doodle { box-shadow: none; } .station.is-active circle, .station.is-done circle { stroke-width: 6; } }
 @media print { .doodle-controls { display: none; } }
+
+/* Doodle: what happens if a stage is missed */
+.doodle .miss { margin-top: .6rem; padding-top: .5rem; border-top: 2px dashed #b42318; font-size: .95rem; color: #1f2937; }
+.doodle .miss p { margin: .25rem 0; }
+.doodle .miss .k { font-weight: 700; color: #8f1d14; }
+.doodle.is-ready:not(.is-risk) .miss { display: none; }
+.doodle-list li { align-self: start; }
+.doodle-note { margin: 1rem 0 0; font-size: .95rem; color: #374151; max-width: 65ch; }
+.doodle-controls .btn--ghost { color: #0b1220; border-color: #0b1220; background: transparent; }
+.doodle-controls .btn--ghost:hover { background: #ffe45c; }
+.doodle-controls .btn--ghost[aria-pressed="true"] { background: #0b1220; color: #fff; }
+.badge { display: none; }
+.doodle.is-risk .badge { display: block; }
+.station .badge circle, .station.is-done .badge circle, .station.is-active .badge circle { fill: #b42318; stroke: #fff; stroke-width: 2; }
+.station .badge path { fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; }

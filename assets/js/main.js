@@ -160,6 +160,11 @@
     var ic = document.createElementNS(NS, "path");
     ic.setAttribute("d", icons[i]);
     g.appendChild(c); g.appendChild(ic);
+    var bd = document.createElementNS(NS, "g");
+    bd.setAttribute("class", "badge"); bd.setAttribute("transform", "translate(22,-22)");
+    var bc = document.createElementNS(NS, "circle"); bc.setAttribute("r", "12");
+    var bp = document.createElementNS(NS, "path"); bp.setAttribute("d", "M0,-6 L0,2 M0,6 L0,6.5");
+    bd.appendChild(bc); bd.appendChild(bp); g.appendChild(bd);
     stationsG.appendChild(g);
     return g;
   });
@@ -209,6 +214,13 @@
     playing = false; cancelAnimationFrame(raf); draw(); say("Paused");
   }
   btn.addEventListener("click", function () { if (playing) pause(); else play(); });
+
+  var riskBtn = box.querySelector("[data-doodle-risk]");
+  riskBtn.addEventListener("click", function () {
+    var on = riskBtn.getAttribute("aria-pressed") !== "true";
+    riskBtn.setAttribute("aria-pressed", on ? "true" : "false");
+    box.classList.toggle("is-risk", on);
+  });
 
   box.classList.add("is-ready");
   progress = reduce ? 1 : 0;      // reduced motion: show the finished journey, no movement unless asked
