@@ -9,7 +9,6 @@ A static, dependency-free portfolio website (HTML5, CSS3, JavaScript) for a Seni
 | `index.html` | Hero, featured projects, about, expertise, experience, philosophy, contact |
 | `projects/conform.html` | CONFORM case study |
 | `projects/cascade.html` | CASCADE case study |
-| `projects/axe-core-automation.html` | Axe-core Accessibility Automation case study |
 | `projects/accessibility-estimator.html` | Accessibility Estimator case study |
 | `accessibility.html` | Accessibility statement, self-assessment checklist, testing instructions |
 
